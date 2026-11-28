@@ -50,7 +50,7 @@ O log de acesso do Nginx registra a réplica que atendeu cada requisição (`$up
 docker compose logs --no-color --no-log-prefix gateway | grep -E '^[0-9]{4}-' | awk '{print $2, $3, $5}' | sed -E 's#/api/chat/rooms/[^/]+/messages#/api/chat/rooms/{id}/messages#' | sort | uniq -c
 ```
 
-**Estado da validação:** o modo local foi executado com SQLite e o proxy Python. As imagens foram construídas com `docker compose build` e os 14 testes passaram dentro da imagem de chat (Python 3.13), com registro em `results/unit-integration-docker.txt`. O Compose subiu PostgreSQL, duas réplicas de autenticação, duas de chat e o Nginx sem reinícios, e uma carga reduzida (10 usuários, 2 grupos) passou pelo Nginx com entrega e histórico conferidos, com registro em `results/load-docker-smoke.json`. Consulte as evidências em `results/` e o relatório em [docs/relatorio.md](docs/relatorio.md).
+**Estado da validação:** o modo local foi executado com SQLite e o proxy Python. As imagens foram construídas com `docker compose build` e os 14 testes passaram dentro da imagem de chat (Python 3.13), com registro em `results/unit-integration-docker.txt`. O Compose subiu PostgreSQL, duas réplicas de autenticação, duas de chat e o Nginx sem reinícios, e uma carga reduzida (10 usuários, 2 grupos) passou pelo Nginx com entrega e histórico conferidos, com registro em `results/load-docker-smoke.json`. O teste de navegador passou pelo Nginx, inclusive com a queda de uma réplica de chat, com registro em `results/browser-docker.json` e capturas em `results/screens/`. Consulte as evidências em `results/` e o relatório em [docs/relatorio.md](docs/relatorio.md).
 
 ## Arquitetura
 
@@ -126,7 +126,20 @@ As variáveis `SIZES`, `RUNS` e `RATE` alteram as quantidades de réplicas, de r
 4. Confirme que a interface reconecta, mantém o histórico e volta a enviar mensagens. Novas conexões devem utilizar a réplica restante.
 5. Reinicie a réplica com `docker start <ID_DE_UMA_REPLICA_CHAT>`.
 
-Há um teste automatizado equivalente em `tests/test_integration.py`, com dois servidores HTTP reais em portas locais: ele desliga o primeiro, conecta pelo gateway e verifica mensagem e histórico no servidor sobrevivente. O ensaio manual acima ainda deve ser feito no Compose.
+Há um teste automatizado equivalente em `tests/test_integration.py`, com dois servidores HTTP reais em portas locais: ele desliga o primeiro, conecta pelo gateway e verifica mensagem e histórico no servidor sobrevivente. No Compose, o teste de navegador abaixo automatiza os passos 1 a 4.
+
+### Teste de navegador
+
+`scripts/browser_test.py` usa o Playwright (Chromium sem interface) contra o Compose. Três usuários se cadastram pela interface, criam uma conversa privada e um grupo, trocam mensagens em tempo real e recarregam a página para conferir sessão e histórico. O script salva capturas de tela em 1280, 760 e 580 px. Em seguida, imprime `KILL <instância>` com a réplica de chat que atende o segundo usuário e confere a reconexão em outra réplica, a mensagem enviada durante a falha e a entrega depois da recuperação.
+
+O container compartilha a rede do gateway para abrir `http://localhost/`, pois `crypto.randomUUID` exige contexto seguro. O `awk` executa o `docker kill` quando o script pede. No macOS ou Linux:
+
+```bash
+docker run --rm --init --ipc=host --network container:prosa-chat-gateway-1 -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD/scripts:/app/scripts:ro" -v "$PWD/results:/app/results" -w /app mcr.microsoft.com/playwright/python:v1.64.1-noble sh -c 'pip install --user --quiet playwright==1.64.1 && python3 scripts/browser_test.py --output results/browser-docker.json --screens results/screens' | awk '{print} /^KILL /{system("docker kill " $2)}'
+docker compose up -d --scale chat=2 --no-recreate
+```
+
+O segundo comando reinicia a réplica derrubada.
 
 ## API
 
