@@ -5,8 +5,14 @@ cd "$(dirname "$0")/.."
 rate="${RATE:-50}"
 runs="${RUNS:-3}"
 sizes="${SIZES:-1 2 3}"
-out="results/scalability"
+out="${OUT:-results/scalability}"
+limit=""
+if [ -n "${CHAT_CPUS:-}" ]; then
+  export COMPOSE_FILE="compose.yaml:compose.cpu-limit.yaml"
+  limit="; chat cpus $CHAT_CPUS"
+fi
 mkdir -p "$out"
+docker compose up -d --wait --scale chat=2
 
 load() {
   docker run --rm --network prosa-chat_default -u "$(id -u):$(id -g)" \
@@ -44,7 +50,7 @@ for run in $(seq "$runs"); do
     load --users 10 --groups 2 --rounds 1 --min-replicas "$n" --label "warm-up" --output /tmp/warm-up.json > /dev/null
     for mode in burst paced; do
       name="chat${n}-${mode}-run${run}"
-      args=(--users 100 --groups 20 --rounds 3 --min-replicas "$n" --label "Docker; PostgreSQL; Nginx; auth 2; chat $n; $mode" --output "$out/$name.json")
+      args=(--users 100 --groups 20 --rounds 3 --min-replicas "$n" --label "Docker; PostgreSQL; Nginx; auth 2; chat $n; $mode$limit" --output "$out/$name.json")
       if [ "$mode" = paced ]; then
         args+=(--rate "$rate")
       fi
@@ -61,4 +67,5 @@ for run in $(seq "$runs"); do
   done
 done
 
-docker compose up -d --scale chat=2 --no-recreate
+unset COMPOSE_FILE
+docker compose up -d --wait --scale chat=2

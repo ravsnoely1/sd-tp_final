@@ -116,7 +116,11 @@ No Compose, `scripts/scalability.sh` automatiza esse ensaio. Para cada quantidad
 bash scripts/scalability.sh
 ```
 
-As variáveis `SIZES`, `RUNS` e `RATE` alteram as quantidades de réplicas, de repetições e a taxa do modo cadenciado.
+As variáveis `SIZES`, `RUNS` e `RATE` alteram as quantidades de réplicas, de repetições e a taxa do modo cadenciado. `OUT` escolhe a pasta dos resultados. Com `CHAT_CPUS`, o script aplica `compose.cpu-limit.yaml` e limita a CPU de cada réplica de chat, de modo que cada réplica se comporte como um servidor de capacidade fixa. Ao final, as réplicas voltam sem limite. Por exemplo:
+
+```bash
+CHAT_CPUS=0.25 OUT=results/scalability-cpu bash scripts/scalability.sh
+```
 
 ### Estudo de falha de uma réplica
 

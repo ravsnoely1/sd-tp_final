@@ -1,0 +1,6 @@
+services:
+  chat:
+    deploy:
+      resources:
+        limits:
+          cpus: "${CHAT_CPUS:?Defina CHAT_CPUS com o limite de CPU de cada réplica de chat}"
