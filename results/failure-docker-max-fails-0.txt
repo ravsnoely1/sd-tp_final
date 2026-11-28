@@ -1,0 +1,78 @@
+
+## Baseline (21:24:53 UTC)
+health prosa-chat-auth-1: 200 {"status": "ok", "service": "auth"}
+health prosa-chat-auth-2: 200 {"status": "ok", "service": "auth"}
+health prosa-chat-chat-1: 200 {"status": "ok", "instance": "32f518f8a7e1", "connections": 0}
+health prosa-chat-chat-2: 200 {"status": "ok", "instance": "964c15ad2125", "connections": 0}
+
+## One chat replica killed (21:24:53 UTC)
+killed prosa-chat-chat-1 (32f518f8a7e1)
+health prosa-chat-auth-1: 200 {"status": "ok", "service": "auth"}
+health prosa-chat-auth-2: 200 {"status": "ok", "service": "auth"}
+health prosa-chat-chat-2: 200 {"status": "ok", "instance": "964c15ad2125", "connections": 0}
+load: passed=True run_id=a98ddca7 deliveries=1502/1502 acks=301/301 connections={'964c15ad2125': 100} latency_ms={'median': 719.19, 'p95': 899.9} errors=[]
+gateway requests: 342
+gateway responses >= 500: 0
+gateway retried on another upstream: 0
+restored: prosa-chat-auth-1 Up 13 minutes (healthy);prosa-chat-auth-2 Up 56 minutes (healthy);prosa-chat-chat-1 Up 12 seconds (healthy);prosa-chat-chat-2 Up 37 minutes (healthy);prosa-chat-db-1 Up 13 minutes (healthy);prosa-chat-gateway-1 Up 21 seconds;
+
+## One auth replica killed (21:25:10 UTC)
+killed prosa-chat-auth-1 (1cc367a96515)
+health prosa-chat-auth-2: 200 {"status": "ok", "service": "auth"}
+health prosa-chat-chat-1: 200 {"status": "ok", "instance": "32f518f8a7e1", "connections": 0}
+health prosa-chat-chat-2: 200 {"status": "ok", "instance": "964c15ad2125", "connections": 0}
+load: passed=True run_id=c90bff53 deliveries=1502/1502 acks=301/301 connections={'964c15ad2125': 50, '32f518f8a7e1': 50} latency_ms={'median': 631.18, 'p95': 879.91} errors=[]
+gateway requests: 342
+gateway responses >= 500: 0
+gateway retried on another upstream: 1
+gateway error:    1 2026/11/28 21:25:11 [error] 23#23: *445 connect() failed (111: Connection refused) while connecting to upstream
+restored: prosa-chat-auth-1 Up 12 seconds (healthy);prosa-chat-auth-2 Up 57 minutes (healthy);prosa-chat-chat-1 Up 28 seconds (healthy);prosa-chat-chat-2 Up 37 minutes (healthy);prosa-chat-db-1 Up 13 minutes (healthy);prosa-chat-gateway-1 Up 38 seconds;
+
+## One chat and one auth replica killed together (21:25:27 UTC)
+killed prosa-chat-chat-1 (32f518f8a7e1)
+killed prosa-chat-auth-1 (1cc367a96515)
+health prosa-chat-auth-2: 200 {"status": "ok", "service": "auth"}
+health prosa-chat-chat-2: 200 {"status": "ok", "instance": "964c15ad2125", "connections": 0}
+load: passed=True run_id=d84304c4 deliveries=1502/1502 acks=301/301 connections={'964c15ad2125': 100} latency_ms={'median': 663.85, 'p95': 912.82} errors=[]
+gateway requests: 342
+gateway responses >= 500: 0
+gateway retried on another upstream: 20
+gateway error:    1 2026/11/28 21:25:29 [error] 21#21: *890 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:29 [error] 22#22: *892 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:29 [error] 22#22: *894 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:29 [error] 22#22: *896 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:29 [error] 22#22: *898 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:29 [error] 23#23: *899 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:29 [error] 23#23: *901 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:29 [error] 23#23: *903 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:29 [error] 23#23: *905 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:29 [error] 23#23: *907 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:30 [error] 21#21: *889 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:30 [error] 21#21: *891 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:30 [error] 22#22: *893 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:30 [error] 22#22: *895 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:30 [error] 22#22: *897 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:30 [error] 23#23: *900 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:30 [error] 23#23: *902 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:30 [error] 23#23: *904 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:30 [error] 23#23: *906 upstream timed out (110: Operation timed out) while connecting to upstream
+gateway error:    1 2026/11/28 21:25:30 [error] 23#23: *908 upstream timed out (110: Operation timed out) while connecting to upstream
+restored: prosa-chat-auth-1 Up 12 seconds (healthy);prosa-chat-auth-2 Up 57 minutes (healthy);prosa-chat-chat-1 Up 12 seconds (healthy);prosa-chat-chat-2 Up 37 minutes (healthy);prosa-chat-db-1 Up 13 minutes (healthy);prosa-chat-gateway-1 Up 57 seconds;
+
+## Database stopped and started (21:25:45 UTC)
+probe connected; stopping db
+health prosa-chat-auth-1: 503 {"error": "Servi\u00e7o temporariamente indispon\u00edvel."}
+health prosa-chat-auth-2: 503 {"error": "Servi\u00e7o temporariamente indispon\u00edvel."}
+health prosa-chat-chat-1: 503 {"error": "Servi\u00e7o temporariamente indispon\u00edvel."}
+health prosa-chat-chat-2: 503 {"error": "Servi\u00e7o temporariamente indispon\u00edvel."}
+starting db
+probe: {"run_id": "0c324e0b", "instance": "32f518f8a7e1", "before": {"type": "ack", "status": null, "error": null}, "during": {"type": "error", "status": 503, "error": "Autenticação indisponível."}, "socket_open_during_outage": true, "login_status_during_outage": 503, "after": {"type": "ack", "status": null, "error": null}, "after_attempts": 6, "seconds_until_send_succeeded": 5.05, "same_socket_after_recovery": true, "history": ["antes", "depois"]}
+health prosa-chat-auth-1: 200 {"status": "ok", "service": "auth"}
+health prosa-chat-auth-2: 200 {"status": "ok", "service": "auth"}
+health prosa-chat-chat-1: 200 {"status": "ok", "instance": "32f518f8a7e1", "connections": 0}
+health prosa-chat-chat-2: 200 {"status": "ok", "instance": "964c15ad2125", "connections": 0}
+load: passed=True run_id=def62cb6 deliveries=1502/1502 acks=301/301 connections={'964c15ad2125': 50, '32f518f8a7e1': 50} latency_ms={'median': 818.05, 'p95': 918.31} errors=[]
+gateway requests: 342
+gateway responses >= 500: 0
+gateway retried on another upstream: 0
+final: prosa-chat-auth-1 Up 33 seconds (healthy);prosa-chat-auth-2 Up 57 minutes (healthy);prosa-chat-chat-1 Up 33 seconds (healthy);prosa-chat-chat-2 Up 37 minutes (healthy);prosa-chat-db-1 Up 11 seconds (healthy);prosa-chat-gateway-1 Up About a minute;
