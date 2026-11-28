@@ -44,6 +44,12 @@ docker compose down
 
 O Nginx resolve os endereços dos containers pelo DNS do Docker, reavalia-os periodicamente e distribui novas conexões. Um WebSocket já estabelecido permanece na mesma réplica até desconectar; depois, o navegador reconecta e recarrega o histórico.
 
+O log de acesso do Nginx registra a réplica que atendeu cada requisição (`$upstream_addr`). Para contar as requisições por rota e por réplica:
+
+```bash
+docker compose logs --no-color --no-log-prefix gateway | grep -E '^[0-9]{4}-' | awk '{print $2, $3, $5}' | sed -E 's#/api/chat/rooms/[^/]+/messages#/api/chat/rooms/{id}/messages#' | sort | uniq -c
+```
+
 **Estado da validação:** o modo local foi executado com SQLite e o proxy Python. As imagens foram construídas com `docker compose build` e os 14 testes passaram dentro da imagem de chat (Python 3.13), com registro em `results/unit-integration-docker.txt`. O Compose subiu PostgreSQL, duas réplicas de autenticação, duas de chat e o Nginx sem reinícios, e uma carga reduzida (10 usuários, 2 grupos) passou pelo Nginx com entrega e histórico conferidos, com registro em `results/load-docker-smoke.json`. Consulte as evidências em `results/` e o relatório em [docs/relatorio.md](docs/relatorio.md).
 
 ## Arquitetura
