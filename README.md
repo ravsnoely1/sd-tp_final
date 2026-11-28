@@ -44,13 +44,23 @@ docker compose down
 
 O Nginx resolve os endereços dos containers pelo DNS do Docker, reavalia-os periodicamente e distribui novas conexões. Um WebSocket já estabelecido permanece na mesma réplica até desconectar; depois, o navegador reconecta e recarrega o histórico.
 
+O upstream de chat usa `max_fails=0`. Com `max_fails=1`, o Nginx mantinha marcada como falha uma réplica que acabara de voltar até o fim do primeiro WebSocket enviado a ela, e no ensaio ela recebeu 1 de 100 conexões novas. Sem a marcação, uma réplica que caiu custa uma tentativa repassada à outra réplica até o DNS ser reavaliado.
+
 O log de acesso do Nginx registra a réplica que atendeu cada requisição (`$upstream_addr`). Para contar as requisições por rota e por réplica:
 
 ```bash
 docker compose logs --no-color --no-log-prefix gateway | grep -E '^[0-9]{4}-' | awk '{print $2, $3, $5}' | sed -E 's#/api/chat/rooms/[^/]+/messages#/api/chat/rooms/{id}/messages#' | sort | uniq -c
 ```
 
-**Estado da validação:** o modo local foi executado com SQLite e o proxy Python. As imagens foram construídas com `docker compose build` e os 14 testes passaram dentro da imagem de chat (Python 3.13), com registro em `results/unit-integration-docker.txt`. O Compose subiu PostgreSQL, duas réplicas de autenticação, duas de chat e o Nginx sem reinícios, e uma carga reduzida (10 usuários, 2 grupos) passou pelo Nginx com entrega e histórico conferidos, com registro em `results/load-docker-smoke.json`. O teste de navegador passou pelo Nginx, inclusive com a queda de uma réplica de chat, com registro em `results/browser-docker.json` e capturas em `results/screens/`. A carga completa também passou com uma réplica de chat, uma de autenticação ou as duas derrubadas. Com o PostgreSQL parado, os envios receberam erro 503 sem derrubar o WebSocket e voltaram a funcionar na mesma conexão depois que o banco voltou (`results/failure-docker.txt`). Consulte as evidências em `results/` e o relatório em [docs/relatorio.md](docs/relatorio.md).
+**Estado da validação:** o modo local foi executado com SQLite e o proxy Python. No Compose, com PostgreSQL, duas réplicas de autenticação, réplicas de chat e Nginx, foram executados:
+
+- os 14 testes dentro da imagem de chat (`results/unit-integration-docker.txt`);
+- uma carga reduzida pelo Nginx (`results/load-docker-smoke.json`) e a contagem de requisições por réplica (`results/balance-docker-smoke.txt`);
+- o teste de navegador, com a queda de uma réplica de chat (`results/browser-docker.json` e `results/screens/`);
+- o ensaio de escalabilidade com 1, 2 e 3 réplicas de chat, sem limite de CPU (`results/scalability/`) e com 0,25 CPU por réplica (`results/scalability-cpu/`);
+- o estudo de falhas de réplicas e do banco (`results/failure-docker-max-fails-0.txt`).
+
+Consulte as evidências em `results/` e o relatório em [docs/relatorio.md](docs/relatorio.md).
 
 ## Arquitetura
 
@@ -74,10 +84,10 @@ flowchart LR
 - **Autenticação:** cadastro, login, logout, sessões de oito horas e listagem de usuários autenticada. Senhas usam `scrypt` com salt individual; o banco armazena somente o hash dos tokens de sessão.
 - **Chat:** criação de conversas privadas sem duplicação, grupos com 2 a 100 participantes, autorização de leitura/envio, mensagens de até 4.000 caracteres e histórico paginado.
 - **Entrega entre réplicas:** cada mensagem e seu evento são gravados na mesma transação. Cada réplica lê o log compartilhado em intervalos de aproximadamente 80 ms e envia os eventos somente aos participantes conectados nela. Não há dependência de afinidade de sessão.
-- **Consistência:** um lock transacional global ordena as escritas do log. Evita que um cursor avance sobre um evento cujo commit ainda não aconteceu. Essa simplicidade limita a taxa máxima de escrita e deve entrar na análise de escalabilidade.
+- **Consistência:** um lock transacional global ordena as escritas do log. Evita que um cursor avance sobre um evento cujo commit ainda não aconteceu. Essa simplicidade limita a vazão de escrita: sem limite de CPU, a carga em rajada ficou entre 265,9 e 320,6 mensagens por segundo com 1, 2 ou 3 réplicas de chat.
 - **Recuperação:** o cliente envia um `client_id` por mensagem. Repetir o envio com o mesmo identificador e conteúdo devolve a mensagem persistida, sem duplicá-la. Pendências são reenviadas após reconectar na mesma página; o histórico pode ser recuperado após reiniciar os serviços. Pendências não persistem ao fechar a aba.
 
-A disponibilidade cobre falhas de réplicas da aplicação. Banco de dados, gateway e o host único continuam sendo pontos únicos de falha. O projeto não implementa consenso, replicação do PostgreSQL ou tolerância à perda de todo o ambiente.
+A disponibilidade cobre falhas de réplicas da aplicação. Com o PostgreSQL parado, os serviços respondem 503 sem derrubar os WebSockets e voltam a funcionar sozinhos quando o banco retorna. Banco de dados, gateway e o host único continuam sendo pontos únicos de falha. O projeto não implementa consenso, replicação do PostgreSQL ou tolerância à perda de todo o ambiente.
 
 ## Testes
 
@@ -132,7 +142,7 @@ CHAT_CPUS=0.25 OUT=results/scalability-cpu bash scripts/scalability.sh
 
 Há um teste automatizado equivalente em `tests/test_integration.py`, com dois servidores HTTP reais em portas locais: ele desliga o primeiro, conecta pelo gateway e verifica mensagem e histórico no servidor sobrevivente. No Compose, o teste de navegador abaixo automatiza os passos 1 a 4.
 
-`scripts/failure_study.sh` repete no Compose as falhas de componentes e grava a saída em `results/failure-docker.txt`. O script derruba com `docker kill` uma réplica de chat, depois uma de autenticação e depois as duas juntas, sempre rodando a carga completa logo em seguida. Também para o PostgreSQL por alguns segundos com um cliente WebSocket conectado. Em cada cenário, registra o `/health` de cada réplica, o resultado da carga e as tentativas que o Nginx repassou a outra réplica.
+`scripts/failure_study.sh` repete no Compose as falhas de componentes e grava a saída em `results/failure-docker.txt`. O script derruba com `docker kill` uma réplica de chat, depois uma de autenticação e depois as duas juntas, sempre rodando a carga completa logo em seguida. Também para o PostgreSQL por alguns segundos com um cliente WebSocket conectado. Em cada cenário, registra o `/health` de cada réplica, o resultado da carga e as tentativas que o Nginx repassou a outra réplica. A variável `LOG` muda o arquivo de saída. `results/failure-docker.txt` foi gravado com `max_fails=1` no upstream de chat, e `results/failure-docker-max-fails-0.txt`, com a configuração atual.
 
 ```bash
 bash scripts/failure_study.sh
@@ -185,19 +195,23 @@ Eventos de resposta: `ready`, `room`, `message`, `ack` e `error`. `ack` confirma
 ## Organização
 
 ```text
-chat/                  Serviços, proxy de laboratório e persistência
-frontend/              HTML, CSS e JavaScript sem build
-tests/                 Testes de negócio e integração HTTP/WebSocket
-scripts/load_test.py   Gerador e verificador da carga
-results/               Evidências de execução sem senhas ou tokens
-docs/relatorio.md       Relatório-base com decisões e avaliação
-compose.yaml           Implantação com réplicas
-nginx.conf             Balanceamento e proxy WebSocket
-dev.py                 Inicializador local de processos
+chat/                     Serviços, proxy de laboratório e persistência
+frontend/                 HTML, CSS e JavaScript sem build
+tests/                    Testes de negócio e integração HTTP/WebSocket
+scripts/load_test.py      Gerador e verificador da carga
+scripts/scalability.sh    Ensaio com 1, 2 e 3 réplicas de chat no Compose
+scripts/failure_study.sh  Falhas de réplicas e do banco no Compose
+scripts/browser_test.py   Teste de navegador com Playwright
+results/                  Evidências de execução sem senhas ou tokens
+docs/relatorio.md         Relatório-base com decisões e avaliação
+compose.yaml              Implantação com réplicas
+compose.cpu-limit.yaml    Limite de CPU por réplica de chat para o ensaio
+nginx.conf                Balanceamento e proxy WebSocket
+dev.py                    Inicializador local de processos
 ```
 
 ## Limites e próximos passos
 
-Trata-se de uma implementação acadêmica. Antes de exposição pública: configurar HTTPS, limitação de tentativas e proteção contra abuso, paginação de usuários, pool de conexões PostgreSQL, observabilidade e retenção do log de eventos. Hoje o log cresce sem limpeza automática. Não há confirmação de leitura, anexos, edição de membros ou criptografia ponta a ponta. A interface foi entregue com CSS responsivo, mas a validação visual em navegador e os fluxos manuais de UI continuam pendentes neste ambiente.
+Trata-se de uma implementação acadêmica. Antes de exposição pública: configurar HTTPS, limitação de tentativas e proteção contra abuso, paginação de usuários, pool de conexões PostgreSQL, observabilidade e retenção do log de eventos. Hoje o log cresce sem limpeza automática. Não há confirmação de leitura, anexos, edição de membros ou criptografia ponta a ponta. O layout responsivo foi conferido pelo teste de navegador em 1280, 760 e 580 px (`results/screens/`).
 
 Referências das APIs utilizadas: [aiohttp — servidor](https://docs.aiohttp.org/en/stable/web_reference.html) e [Psycopg 3 — uso básico](https://www.psycopg.org/psycopg3/docs/basic/usage.html).
