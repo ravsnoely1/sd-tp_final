@@ -29,6 +29,8 @@ docker compose up --build -d
 docker compose ps
 ```
 
+No macOS ou Linux, crie o arquivo com `cp .env.example .env`.
+
 Acesse **http://localhost:8080**. A configuração inicia PostgreSQL, duas réplicas de autenticação, duas réplicas de chat e Nginx. Apenas o gateway publica uma porta, restrita ao computador local. Se a senha contiver caracteres especiais de URL (`@`, `:`, `/`, `%`, `#`), codifique-a no `DATABASE_URL` ou use uma senha local longa com letras, números, `_` e `-`.
 
 ```powershell
@@ -42,7 +44,7 @@ docker compose down
 
 O Nginx resolve os endereços dos containers pelo DNS do Docker, reavalia-os periodicamente e distribui novas conexões. Um WebSocket já estabelecido permanece na mesma réplica até desconectar; depois, o navegador reconecta e recarrega o histórico.
 
-**Estado da validação:** esta entrega foi executada com SQLite e o proxy Python. A sintaxe YAML do Compose foi verificada; PostgreSQL, imagens e Nginx ainda precisam de execução em um ambiente com Docker. Consulte as evidências em `results/` e o relatório em [docs/relatorio.md](docs/relatorio.md).
+**Estado da validação:** o modo local foi executado com SQLite e o proxy Python. As imagens foram construídas com `docker compose build` e os 14 testes passaram dentro da imagem de chat (Python 3.13), com registro em `results/unit-integration-docker.txt`. A execução do PostgreSQL e do Nginx pelo Compose ainda está em validação. Consulte as evidências em `results/` e o relatório em [docs/relatorio.md](docs/relatorio.md).
 
 ## Arquitetura
 
@@ -76,6 +78,12 @@ A disponibilidade cobre falhas de réplicas da aplicação. Banco de dados, gate
 ```powershell
 python -m unittest discover -v
 node --check frontend/app.js
+```
+
+Os mesmos testes podem ser executados dentro da imagem de chat, depois de `docker compose build`. No macOS ou Linux:
+
+```bash
+docker run --rm -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD/tests:/app/tests:ro" prosa-chat-chat python -m unittest discover -v 2>&1 | tee results/unit-integration-docker.txt
 ```
 
 Com o sistema em execução, rode a carga. Ela cria contas exclusivas, autentica os usuários, mantém 100 WebSockets abertos ao mesmo tempo, cria 20 grupos de cinco integrantes, envia mensagens e compara as entregas e o histórico com os identificadores esperados:

@@ -1,0 +1,19 @@
+test_authentication_validation_and_frontend (tests.test_integration.IntegrationTests.test_authentication_validation_and_frontend) ... ok
+test_balance_and_replica_failure_with_recovery (tests.test_integration.IntegrationTests.test_balance_and_replica_failure_with_recovery) ... ok
+test_cross_replica_private_group_and_history (tests.test_integration.IntegrationTests.test_cross_replica_private_group_and_history) ... ok
+test_acl_send_and_history (tests.test_storage.StorageTests.test_acl_send_and_history) ... ok
+test_concurrent_idempotency (tests.test_storage.StorageTests.test_concurrent_idempotency) ... ok
+test_credentials_and_revocation (tests.test_storage.StorageTests.test_credentials_and_revocation) ... ok
+test_expired_session (tests.test_storage.StorageTests.test_expired_session) ... ok
+test_group_metadata_and_members (tests.test_storage.StorageTests.test_group_metadata_and_members) ... ok
+test_idempotency_and_atomic_event (tests.test_storage.StorageTests.test_idempotency_and_atomic_event) ... ok
+test_invalid_and_duplicate_registration (tests.test_storage.StorageTests.test_invalid_and_duplicate_registration) ... ok
+test_message_validation (tests.test_storage.StorageTests.test_message_validation) ... ok
+test_password_salt_and_verification (tests.test_storage.StorageTests.test_password_salt_and_verification) ... ok
+test_persistence_pagination_and_restart (tests.test_storage.StorageTests.test_persistence_pagination_and_restart) ... ok
+test_private_room_deduplicated (tests.test_storage.StorageTests.test_private_room_deduplicated) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.773s
+
+OK
