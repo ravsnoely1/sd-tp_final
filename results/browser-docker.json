@@ -1,0 +1,51 @@
+{
+  "timestamp_utc": "2026-11-28T20:57:59.101883+00:00",
+  "run_id": "8f4c91fe",
+  "target": "http://localhost/",
+  "users": {
+    "a": "bt_8f4c91fe_a",
+    "b": "bt_8f4c91fe_b",
+    "c": "bt_8f4c91fe_c"
+  },
+  "steps": [
+    "register, login and WebSocket ready for three users",
+    "direct conversation created, history shown and live delivery",
+    "group created; the third user sees only the group",
+    "group live delivery to both members",
+    "page reload keeps the session and loads the group history",
+    "screenshots at 1280, 760 and 580 px",
+    "replica killed: reconnection, message sent during the outage shown, live delivery restored"
+  ],
+  "deliveries_ms": {
+    "direct_live": {
+      "b": 182.8
+    },
+    "group_live": {
+      "b": 32.7,
+      "c": 33.7
+    },
+    "after_failover": {
+      "b": 34.7
+    }
+  },
+  "screenshots": [
+    "results/screens/login-1280.png",
+    "results/screens/chat-1280.png",
+    "results/screens/chat-760.png",
+    "results/screens/chat-580.png",
+    "results/screens/list-580.png"
+  ],
+  "errors": [],
+  "instances": {
+    "a": "32f518f8a7e1",
+    "b": "964c15ad2125",
+    "c": "32f518f8a7e1"
+  },
+  "failover": {
+    "killed_instance": "32f518f8a7e1",
+    "reconnected_instance": "964c15ad2125",
+    "reconnect_seconds": 1.398,
+    "first_user_on_killed_instance": true
+  },
+  "passed": true
+}
