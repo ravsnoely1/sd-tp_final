@@ -44,7 +44,7 @@ docker compose down
 
 O Nginx resolve os endereços dos containers pelo DNS do Docker, reavalia-os periodicamente e distribui novas conexões. Um WebSocket já estabelecido permanece na mesma réplica até desconectar; depois, o navegador reconecta e recarrega o histórico.
 
-**Estado da validação:** o modo local foi executado com SQLite e o proxy Python. As imagens foram construídas com `docker compose build` e os 14 testes passaram dentro da imagem de chat (Python 3.13), com registro em `results/unit-integration-docker.txt`. A execução do PostgreSQL e do Nginx pelo Compose ainda está em validação. Consulte as evidências em `results/` e o relatório em [docs/relatorio.md](docs/relatorio.md).
+**Estado da validação:** o modo local foi executado com SQLite e o proxy Python. As imagens foram construídas com `docker compose build` e os 14 testes passaram dentro da imagem de chat (Python 3.13), com registro em `results/unit-integration-docker.txt`. O Compose subiu PostgreSQL, duas réplicas de autenticação, duas de chat e o Nginx sem reinícios, e uma carga reduzida (10 usuários, 2 grupos) passou pelo Nginx com entrega e histórico conferidos, com registro em `results/load-docker-smoke.json`. Consulte as evidências em `results/` e o relatório em [docs/relatorio.md](docs/relatorio.md).
 
 ## Arquitetura
 
@@ -90,6 +90,12 @@ Com o sistema em execução, rode a carga. Ela cria contas exclusivas, autentica
 
 ```powershell
 python scripts/load_test.py --users 100 --groups 20 --rounds 3 --label "Docker; PostgreSQL; Nginx; 2 replicas" --output results/load-docker-2.json
+```
+
+Com o Compose, a carga também pode rodar dentro de um container na rede `prosa-chat_default`, usando a imagem de chat e o Nginx como alvo. No macOS ou Linux:
+
+```bash
+docker run --rm --network prosa-chat_default -u "$(id -u):$(id -g)" -v "$PWD/scripts:/app/scripts:ro" -v "$PWD/results:/app/results" prosa-chat-chat python scripts/load_test.py --url http://gateway --users 10 --groups 2 --rounds 1 --label "Docker; PostgreSQL; Nginx; 2 replicas; smoke" --output results/load-docker-smoke.json
 ```
 
 O teste falha se observar menos de duas réplicas, perder uma entrega, receber erro ou encontrar divergência no histórico. Para rodar uma linha de base com um servidor, acrescente `--min-replicas 1` e salve outro arquivo. O teste escreve dados no banco de desenvolvimento; não execute contra um ambiente de produção.
