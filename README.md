@@ -147,6 +147,4 @@ dev.py                 Inicializador local de processos
 
 Trata-se de uma implementação acadêmica. Antes de exposição pública: configurar HTTPS, limitação de tentativas e proteção contra abuso, paginação de usuários, pool de conexões PostgreSQL, observabilidade e retenção do log de eventos. Hoje o log cresce sem limpeza automática. Não há confirmação de leitura, anexos, edição de membros ou criptografia ponta a ponta. A interface foi entregue com CSS responsivo, mas a validação visual em navegador e os fluxos manuais de UI continuam pendentes neste ambiente.
 
-O enunciado também exige uma URL do código-fonte no relatório. Preencha-a após publicar o projeto em um repositório escolhido por você; nenhum repositório foi criado ou publicado automaticamente.
-
 Referências das APIs utilizadas: [aiohttp — servidor](https://docs.aiohttp.org/en/stable/web_reference.html) e [Psycopg 3 — uso básico](https://www.psycopg.org/psycopg3/docs/basic/usage.html).

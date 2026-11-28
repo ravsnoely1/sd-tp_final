@@ -82,8 +82,6 @@ O PostgreSQL e o gateway não possuem redundância nessa configuração. Uma fal
 
 O log de eventos também não possui política de retenção, e cada operação abre uma conexão com o banco. Para ampliar a capacidade, devem ser avaliados pool de conexões, redução da seção crítica de escrita, retenção segura e mecanismos de distribuição de eventos mais eficientes. Uma exposição pública ainda requer HTTPS e proteção contra abuso e tentativas repetidas de login.
 
-Antes da entrega acadêmica, devem ser preenchidos os autores e a URL do repositório. Esta versão do relatório é Markdown, sem paginação fixa: exporte para PDF e confira o limite de dez páginas estabelecido no enunciado. Nenhum código foi publicado automaticamente.
-
 ## Referências
 
 - Enunciado fornecido: *Sistemas Distribuídos — Trabalho Final: Sistema de Chat Distribuído*, CEFET-MG, 2026/1.
