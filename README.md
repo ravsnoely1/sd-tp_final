@@ -50,7 +50,7 @@ O log de acesso do Nginx registra a réplica que atendeu cada requisição (`$up
 docker compose logs --no-color --no-log-prefix gateway | grep -E '^[0-9]{4}-' | awk '{print $2, $3, $5}' | sed -E 's#/api/chat/rooms/[^/]+/messages#/api/chat/rooms/{id}/messages#' | sort | uniq -c
 ```
 
-**Estado da validação:** o modo local foi executado com SQLite e o proxy Python. As imagens foram construídas com `docker compose build` e os 14 testes passaram dentro da imagem de chat (Python 3.13), com registro em `results/unit-integration-docker.txt`. O Compose subiu PostgreSQL, duas réplicas de autenticação, duas de chat e o Nginx sem reinícios, e uma carga reduzida (10 usuários, 2 grupos) passou pelo Nginx com entrega e histórico conferidos, com registro em `results/load-docker-smoke.json`. O teste de navegador passou pelo Nginx, inclusive com a queda de uma réplica de chat, com registro em `results/browser-docker.json` e capturas em `results/screens/`. Consulte as evidências em `results/` e o relatório em [docs/relatorio.md](docs/relatorio.md).
+**Estado da validação:** o modo local foi executado com SQLite e o proxy Python. As imagens foram construídas com `docker compose build` e os 14 testes passaram dentro da imagem de chat (Python 3.13), com registro em `results/unit-integration-docker.txt`. O Compose subiu PostgreSQL, duas réplicas de autenticação, duas de chat e o Nginx sem reinícios, e uma carga reduzida (10 usuários, 2 grupos) passou pelo Nginx com entrega e histórico conferidos, com registro em `results/load-docker-smoke.json`. O teste de navegador passou pelo Nginx, inclusive com a queda de uma réplica de chat, com registro em `results/browser-docker.json` e capturas em `results/screens/`. A carga completa também passou com uma réplica de chat, uma de autenticação ou as duas derrubadas. Com o PostgreSQL parado, os envios receberam erro 503 sem derrubar o WebSocket e voltaram a funcionar na mesma conexão depois que o banco voltou (`results/failure-docker.txt`). Consulte as evidências em `results/` e o relatório em [docs/relatorio.md](docs/relatorio.md).
 
 ## Arquitetura
 
@@ -127,6 +127,12 @@ As variáveis `SIZES`, `RUNS` e `RATE` alteram as quantidades de réplicas, de r
 5. Reinicie a réplica com `docker start <ID_DE_UMA_REPLICA_CHAT>`.
 
 Há um teste automatizado equivalente em `tests/test_integration.py`, com dois servidores HTTP reais em portas locais: ele desliga o primeiro, conecta pelo gateway e verifica mensagem e histórico no servidor sobrevivente. No Compose, o teste de navegador abaixo automatiza os passos 1 a 4.
+
+`scripts/failure_study.sh` repete no Compose as falhas de componentes e grava a saída em `results/failure-docker.txt`. O script derruba com `docker kill` uma réplica de chat, depois uma de autenticação e depois as duas juntas, sempre rodando a carga completa logo em seguida. Também para o PostgreSQL por alguns segundos com um cliente WebSocket conectado. Em cada cenário, registra o `/health` de cada réplica, o resultado da carga e as tentativas que o Nginx repassou a outra réplica.
+
+```bash
+bash scripts/failure_study.sh
+```
 
 ### Teste de navegador
 
