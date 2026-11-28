@@ -13,12 +13,20 @@ import time
 from aiohttp import ClientSession, ClientTimeout, TCPConnector
 
 
+def percentiles(values):
+    ordered = sorted(values)
+    if not ordered:
+        return {"median": None, "p95": None}
+    return {"median": round(statistics.median(ordered), 2), "p95": round(ordered[min(len(ordered) - 1, int(len(ordered) * .95))], 2)}
+
+
 async def run(args):
     started = time.perf_counter()
     run_id = secrets.token_hex(4)
     password = secrets.token_urlsafe(18)
     sockets, readers = [], []
     sent_at, delivery_times, delivered, acknowledged = {}, [], set(), set()
+    ack_times = []
     failures = []
     expected_deliveries = set()
     expected_per_room = {}
@@ -54,6 +62,8 @@ async def run(args):
                     elif event["type"] in ("message", "ack"):
                         cid = event["message"]["client_id"]
                         if event["type"] == "ack":
+                            if cid in sent_at and cid not in acknowledged:
+                                ack_times.append((time.perf_counter() - sent_at[cid]) * 1000)
                             acknowledged.add(cid)
                         elif cid in sent_at and (index, cid) not in delivered:
                             delivered.add((index, cid))
@@ -97,7 +107,13 @@ async def run(args):
                 await ordered[index].send_json({"type": "send", "room_id": room["id"], "content": f"Carga {suffix}", "client_id": cid})
 
             for turn in range(args.rounds):
-                await asyncio.gather(*(send(i, room, indices, f"g-{group}-u-{i}-r-{turn}") for group, (room, indices) in enumerate(groups) for i in indices))
+                batch = [send(i, room, indices, f"g-{group}-u-{i}-r-{turn}") for group, (room, indices) in enumerate(groups) for i in indices]
+                if args.rate:
+                    for item in batch:
+                        await item
+                        await asyncio.sleep(1 / args.rate)
+                else:
+                    await asyncio.gather(*batch)
             direct = await request("/api/chat/rooms", "POST", {"kind": "direct", "members": [sessions[-1]["user"]["id"]]}, sessions[0]["token"])
             expected_per_room[direct["id"]] = set()
             await send(0, direct, [0, args.users - 1], "private")
@@ -127,15 +143,15 @@ async def run(args):
 
             if len(instances) < args.min_replicas:
                 failures.append(f"Esperadas {args.min_replicas} réplicas, observadas {len(instances)}.")
-            ordered_times = sorted(delivery_times)
             report = {
                 "timestamp_utc": datetime.now(timezone.utc).isoformat(), "run_id": run_id,
                 "target": args.url, "environment": args.label,
                 "users_simultaneous": args.users, "groups": args.groups, "rounds": args.rounds,
+                "rate_per_second": args.rate,
                 "connections_by_instance": dict(instances), "messages_sent": len(sent_at),
                 "acks": len(acknowledged), "expected_deliveries": len(expected_deliveries),
                 "deliveries": len(delivered & expected_deliveries), "history_verified": not any("Histórico" in f for f in failures),
-                "latency_ms": {"median": round(statistics.median(ordered_times), 2) if ordered_times else None, "p95": round(ordered_times[min(len(ordered_times) - 1, int(len(ordered_times) * .95))], 2) if ordered_times else None},
+                "latency_ms": percentiles(delivery_times), "ack_latency_ms": percentiles(ack_times),
                 "login_seconds": round(login_seconds, 3), "messaging_seconds": round(messaging_seconds, 3),
                 "total_seconds": round(time.perf_counter() - started, 3), "errors": failures, "passed": not failures,
             }
@@ -166,10 +182,13 @@ if __name__ == "__main__":
     parser.add_argument("--groups", type=int, default=20)
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--timeout", type=float, default=60)
+    parser.add_argument("--rate", type=float, default=0)
     parser.add_argument("--min-replicas", type=int, default=2)
     parser.add_argument("--label", default="Informar ambiente na execução")
     parser.add_argument("--output", type=Path, default=Path("results/load.json"))
     args = parser.parse_args()
     if args.users < 2 or args.groups < 1 or args.users < args.groups * 2 or args.rounds < 1:
         parser.error("Use pelo menos 2 usuários por grupo e uma rodada.")
+    if args.rate < 0:
+        parser.error("Use uma taxa maior ou igual a zero.")
     raise SystemExit(asyncio.run(run(args)))

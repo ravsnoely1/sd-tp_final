@@ -104,6 +104,8 @@ Com o Compose, a carga também pode rodar dentro de um container na rede `prosa-
 docker run --rm --network prosa-chat_default -u "$(id -u):$(id -g)" -v "$PWD/scripts:/app/scripts:ro" -v "$PWD/results:/app/results" prosa-chat-chat python scripts/load_test.py --url http://gateway --users 10 --groups 2 --rounds 1 --label "Docker; PostgreSQL; Nginx; 2 replicas; smoke" --output results/load-docker-smoke.json
 ```
 
+Sem `--rate`, cada rodada envia todas as mensagens de uma vez. Com `--rate N`, as mensagens saem uma a uma, em ritmo constante de N por segundo. O JSON traz a latência de entrega aos destinatários (`latency_ms`) e a latência da confirmação de persistência ao remetente (`ack_latency_ms`).
+
 O teste falha se observar menos de duas réplicas, perder uma entrega, receber erro ou encontrar divergência no histórico. Para rodar uma linha de base com um servidor, acrescente `--min-replicas 1` e salve outro arquivo. O teste escreve dados no banco de desenvolvimento; não execute contra um ambiente de produção.
 
 Para avaliar escalabilidade, repita a mesma carga com 1, 2 e 3 réplicas, mantendo banco, hardware, usuários e rodadas fixos. Compare mediana, p95, duração, erros e distribuição por instância. Uma execução bem-sucedida em duas réplicas demonstra distribuição funcional; sozinha não prova aumento de capacidade.
