@@ -110,6 +110,14 @@ O teste falha se observar menos de duas réplicas, perder uma entrega, receber e
 
 Para avaliar escalabilidade, repita a mesma carga com 1, 2 e 3 réplicas, mantendo banco, hardware, usuários e rodadas fixos. Compare mediana, p95, duração, erros e distribuição por instância. Uma execução bem-sucedida em duas réplicas demonstra distribuição funcional; sozinha não prova aumento de capacidade.
 
+No Compose, `scripts/scalability.sh` automatiza esse ensaio. Para cada quantidade de réplicas de chat (1, 2 e 3, intercaladas, três vezes), o script ajusta a escala, espera as réplicas ficarem saudáveis, faz um aquecimento descartado e roda a carga completa em rajada e em ritmo de 50 mensagens por segundo. Os resultados ficam em `results/scalability/`, com amostras de `docker stats` ao lado de cada JSON. Ao final, a escala volta para duas réplicas.
+
+```bash
+bash scripts/scalability.sh
+```
+
+As variáveis `SIZES`, `RUNS` e `RATE` alteram as quantidades de réplicas, de repetições e a taxa do modo cadenciado.
+
 ### Estudo de falha de uma réplica
 
 1. Abra a interface com dois usuários e confirme o envio de uma mensagem.
