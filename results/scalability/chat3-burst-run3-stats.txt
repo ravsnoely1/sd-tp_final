@@ -1,0 +1,16 @@
+20:48:46 prosa-chat-chat-3 2.22% 39.42MiB / 7.738GiB
+20:48:46 prosa-chat-chat-2 2.84% 41.82MiB / 7.738GiB
+20:48:46 prosa-chat-gateway-1 1.21% 8.152MiB / 7.738GiB
+20:48:46 prosa-chat-auth-2 145.82% 168.2MiB / 7.738GiB
+20:48:46 prosa-chat-chat-1 2.85% 44.42MiB / 7.738GiB
+20:48:46 prosa-chat-auth-1 158.06% 168.3MiB / 7.738GiB
+20:48:46 prosa-chat-db-1 65.70% 58.98MiB / 7.738GiB
+20:48:46 crazy_lamarr 2.47% 29.75MiB / 7.738GiB
+20:48:49 prosa-chat-chat-3 2.16% 41.04MiB / 7.738GiB
+20:48:49 prosa-chat-chat-2 2.22% 41.96MiB / 7.738GiB
+20:48:49 prosa-chat-gateway-1 1.25% 6.441MiB / 7.738GiB
+20:48:49 prosa-chat-auth-2 167.64% 168.3MiB / 7.738GiB
+20:48:49 prosa-chat-chat-1 13.21% 44.31MiB / 7.738GiB
+20:48:49 prosa-chat-auth-1 163.99% 168.3MiB / 7.738GiB
+20:48:49 prosa-chat-db-1 42.79% 47.61MiB / 7.738GiB
+20:48:49 agitated_greider 2.62% 29.38MiB / 7.738GiB

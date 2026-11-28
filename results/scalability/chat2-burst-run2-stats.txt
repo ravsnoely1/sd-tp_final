@@ -1,0 +1,14 @@
+20:47:11 prosa-chat-chat-2 2.21% 39.6MiB / 7.738GiB
+20:47:11 prosa-chat-gateway-1 1.16% 8.148MiB / 7.738GiB
+20:47:11 prosa-chat-auth-2 147.79% 167.7MiB / 7.738GiB
+20:47:11 prosa-chat-chat-1 2.87% 43.92MiB / 7.738GiB
+20:47:11 prosa-chat-auth-1 151.62% 167.7MiB / 7.738GiB
+20:47:11 prosa-chat-db-1 68.61% 40.52MiB / 7.738GiB
+20:47:11 recursing_khayyam 2.45% 29.78MiB / 7.738GiB
+20:47:14 prosa-chat-chat-2 9.04% 41.62MiB / 7.738GiB
+20:47:14 prosa-chat-gateway-1 1.04% 6.043MiB / 7.738GiB
+20:47:14 prosa-chat-auth-2 166.84% 167.9MiB / 7.738GiB
+20:47:14 prosa-chat-chat-1 1.99% 43.91MiB / 7.738GiB
+20:47:14 prosa-chat-auth-1 165.58% 167.9MiB / 7.738GiB
+20:47:14 prosa-chat-db-1 43.82% 40.11MiB / 7.738GiB
+20:47:14 adoring_rhodes 2.28% 29.62MiB / 7.738GiB

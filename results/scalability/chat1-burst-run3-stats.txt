@@ -1,0 +1,12 @@
+20:47:56 prosa-chat-gateway-1 1.19% 8.129MiB / 7.738GiB
+20:47:56 prosa-chat-auth-2 150.46% 168MiB / 7.738GiB
+20:47:56 prosa-chat-chat-1 4.03% 44.36MiB / 7.738GiB
+20:47:56 prosa-chat-auth-1 152.06% 168MiB / 7.738GiB
+20:47:56 prosa-chat-db-1 22.92% 40.29MiB / 7.738GiB
+20:47:56 eloquent_sammet 2.66% 29.77MiB / 7.738GiB
+20:47:59 prosa-chat-gateway-1 1.10% 6.125MiB / 7.738GiB
+20:47:59 prosa-chat-auth-2 175.52% 168.1MiB / 7.738GiB
+20:47:59 prosa-chat-chat-1 2.05% 44.49MiB / 7.738GiB
+20:47:59 prosa-chat-auth-1 160.84% 168.1MiB / 7.738GiB
+20:47:59 prosa-chat-db-1 38.78% 41.43MiB / 7.738GiB
+20:47:59 silly_taussig 2.51% 29.21MiB / 7.738GiB

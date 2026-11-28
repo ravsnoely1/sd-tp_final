@@ -1,0 +1,12 @@
+20:46:46 prosa-chat-gateway-1 1.10% 8.379MiB / 7.738GiB
+20:46:46 prosa-chat-auth-2 165.20% 167.7MiB / 7.738GiB
+20:46:46 prosa-chat-chat-1 13.65% 44.01MiB / 7.738GiB
+20:46:46 prosa-chat-auth-1 150.88% 167.7MiB / 7.738GiB
+20:46:46 prosa-chat-db-1 21.77% 36.69MiB / 7.738GiB
+20:46:46 friendly_feynman 2.24% 30.15MiB / 7.738GiB
+20:46:49 prosa-chat-gateway-1 1.24% 6.512MiB / 7.738GiB
+20:46:49 prosa-chat-auth-2 166.01% 167.8MiB / 7.738GiB
+20:46:49 prosa-chat-chat-1 32.71% 44MiB / 7.738GiB
+20:46:49 prosa-chat-auth-1 170.20% 167.8MiB / 7.738GiB
+20:46:49 prosa-chat-db-1 35.72% 40.8MiB / 7.738GiB
+20:46:49 tender_merkle 3.69% 29.2MiB / 7.738GiB

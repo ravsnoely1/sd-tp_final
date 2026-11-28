@@ -1,0 +1,16 @@
+20:46:26 prosa-chat-chat-3 2.96% 39.75MiB / 7.738GiB
+20:46:26 prosa-chat-chat-2 2.96% 41.88MiB / 7.738GiB
+20:46:26 prosa-chat-gateway-1 1.22% 8.383MiB / 7.738GiB
+20:46:26 prosa-chat-auth-2 151.39% 167.7MiB / 7.738GiB
+20:46:26 prosa-chat-chat-1 13.64% 43.61MiB / 7.738GiB
+20:46:26 prosa-chat-auth-1 150.02% 167.9MiB / 7.738GiB
+20:46:26 prosa-chat-db-1 26.28% 36.39MiB / 7.738GiB
+20:46:26 funny_dewdney 2.33% 31.13MiB / 7.738GiB
+20:46:29 prosa-chat-chat-3 2.43% 41.01MiB / 7.738GiB
+20:46:29 prosa-chat-chat-2 2.30% 41.86MiB / 7.738GiB
+20:46:29 prosa-chat-gateway-1 1.40% 6.527MiB / 7.738GiB
+20:46:29 prosa-chat-auth-2 163.19% 167.8MiB / 7.738GiB
+20:46:29 prosa-chat-chat-1 2.50% 43.57MiB / 7.738GiB
+20:46:29 prosa-chat-auth-1 164.88% 167.7MiB / 7.738GiB
+20:46:29 prosa-chat-db-1 72.56% 36.05MiB / 7.738GiB
+20:46:29 recursing_margulis 4.29% 29.59MiB / 7.738GiB

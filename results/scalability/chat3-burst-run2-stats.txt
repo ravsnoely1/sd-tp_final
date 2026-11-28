@@ -1,0 +1,16 @@
+20:47:36 prosa-chat-chat-3 3.35% 39.89MiB / 7.738GiB
+20:47:36 prosa-chat-chat-2 3.31% 41.84MiB / 7.738GiB
+20:47:36 prosa-chat-gateway-1 1.19% 8.117MiB / 7.738GiB
+20:47:36 prosa-chat-auth-2 150.44% 177.5MiB / 7.738GiB
+20:47:36 prosa-chat-chat-1 14.06% 43.93MiB / 7.738GiB
+20:47:36 prosa-chat-auth-1 147.37% 176.7MiB / 7.738GiB
+20:47:36 prosa-chat-db-1 26.57% 40.49MiB / 7.738GiB
+20:47:36 great_jang 2.46% 29.75MiB / 7.738GiB
+20:47:39 prosa-chat-chat-3 2.31% 41.12MiB / 7.738GiB
+20:47:39 prosa-chat-chat-2 2.36% 41.88MiB / 7.738GiB
+20:47:39 prosa-chat-gateway-1 1.22% 6.391MiB / 7.738GiB
+20:47:39 prosa-chat-auth-2 23.67% 168MiB / 7.738GiB
+20:47:39 prosa-chat-chat-1 2.12% 43.91MiB / 7.738GiB
+20:47:39 prosa-chat-auth-1 169.78% 168MiB / 7.738GiB
+20:47:39 prosa-chat-db-1 45.25% 43.64MiB / 7.738GiB
+20:47:39 vigorous_bhabha 2.55% 29.59MiB / 7.738GiB
