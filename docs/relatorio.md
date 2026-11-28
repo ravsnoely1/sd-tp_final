@@ -4,7 +4,7 @@
 **Referência:** enunciado SD_TP_Final_2026, professora Michelle Hanne, 2026/1  
 **Data dos ensaios desta entrega:** 24/11/2026  
 **Autor(es):** Alline Santos Ferreira, Pedro Henrique Estevam Vaz de Melo, Rávilla Noely dos Santos Moreira 
-**URL do código-fonte:** pendente de publicação pelo autor
+**URL do código-fonte:** https://github.com/ravsnoely1/sd-tp_final
 
 ## 1. Objetivo e escopo
 
