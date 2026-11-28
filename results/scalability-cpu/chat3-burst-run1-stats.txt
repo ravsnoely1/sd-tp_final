@@ -1,0 +1,16 @@
+21:34:44 prosa-chat-chat-3 2.52% 40.08MiB / 7.738GiB
+21:34:44 prosa-chat-chat-2 2.30% 43.14MiB / 7.738GiB
+21:34:44 prosa-chat-chat-1 2.29% 44.39MiB / 7.738GiB
+21:34:44 prosa-chat-gateway-1 0.82% 5.453MiB / 7.738GiB
+21:34:44 prosa-chat-auth-2 149.76% 171.8MiB / 7.738GiB
+21:34:44 prosa-chat-auth-1 173.54% 261.3MiB / 7.738GiB
+21:34:44 prosa-chat-db-1 27.06% 36.91MiB / 7.738GiB
+21:34:44 elated_shirley 1.99% 29.4MiB / 7.738GiB
+21:34:47 prosa-chat-chat-3 5.82% 41.67MiB / 7.738GiB
+21:34:47 prosa-chat-chat-2 6.39% 43.23MiB / 7.738GiB
+21:34:47 prosa-chat-chat-1 4.67% 44.41MiB / 7.738GiB
+21:34:47 prosa-chat-gateway-1 1.24% 5.402MiB / 7.738GiB
+21:34:47 prosa-chat-auth-2 47.12% 171.9MiB / 7.738GiB
+21:34:47 prosa-chat-auth-1 44.65% 251.6MiB / 7.738GiB
+21:34:47 prosa-chat-db-1 80.87% 68.91MiB / 7.738GiB
+21:34:47 sad_swirles 2.93% 30.39MiB / 7.738GiB

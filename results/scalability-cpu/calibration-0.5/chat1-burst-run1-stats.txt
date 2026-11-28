@@ -1,0 +1,12 @@
+21:29:04 prosa-chat-chat-1 4.90% 43.29MiB / 7.738GiB
+21:29:04 prosa-chat-gateway-1 1.12% 7.934MiB / 7.738GiB
+21:29:04 prosa-chat-auth-2 146.47% 171.5MiB / 7.738GiB
+21:29:04 prosa-chat-auth-1 146.40% 249.7MiB / 7.738GiB
+21:29:04 prosa-chat-db-1 23.26% 38.34MiB / 7.738GiB
+21:29:04 priceless_liskov 2.26% 29.78MiB / 7.738GiB
+21:29:07 prosa-chat-chat-1 33.61% 44.02MiB / 7.738GiB
+21:29:07 prosa-chat-gateway-1 1.27% 6.602MiB / 7.738GiB
+21:29:07 prosa-chat-auth-2 131.11% 171.8MiB / 7.738GiB
+21:29:07 prosa-chat-auth-1 133.36% 249.7MiB / 7.738GiB
+21:29:07 prosa-chat-db-1 26.17% 36.29MiB / 7.738GiB
+21:29:07 vibrant_wilson 1.72% 30.82MiB / 7.738GiB

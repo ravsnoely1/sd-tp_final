@@ -1,0 +1,14 @@
+21:34:17 prosa-chat-chat-2 2.17% 40.34MiB / 7.738GiB
+21:34:17 prosa-chat-chat-1 2.05% 44.34MiB / 7.738GiB
+21:34:17 prosa-chat-gateway-1 0.80% 5.367MiB / 7.738GiB
+21:34:17 prosa-chat-auth-2 159.32% 171.8MiB / 7.738GiB
+21:34:17 prosa-chat-auth-1 161.42% 250.7MiB / 7.738GiB
+21:34:17 prosa-chat-db-1 25.68% 35.4MiB / 7.738GiB
+21:34:17 sleepy_zhukovsky 1.81% 29.46MiB / 7.738GiB
+21:34:20 prosa-chat-chat-2 12.19% 43.01MiB / 7.738GiB
+21:34:20 prosa-chat-chat-1 10.93% 44.3MiB / 7.738GiB
+21:34:20 prosa-chat-gateway-1 1.17% 4.961MiB / 7.738GiB
+21:34:20 prosa-chat-auth-2 2.21% 171.6MiB / 7.738GiB
+21:34:20 prosa-chat-auth-1 1.44% 250.8MiB / 7.738GiB
+21:34:20 prosa-chat-db-1 70.70% 57.25MiB / 7.738GiB
+21:34:20 jovial_franklin 6.66% 30.36MiB / 7.738GiB

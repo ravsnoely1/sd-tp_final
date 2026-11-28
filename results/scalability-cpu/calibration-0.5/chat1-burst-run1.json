@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-11-28T21:29:08.367018+00:00",
+  "run_id": "6e6b8c59",
+  "target": "http://gateway",
+  "environment": "Docker; PostgreSQL; Nginx; auth 2; chat 1; burst; chat cpus 0.5",
+  "users_simultaneous": 100,
+  "groups": 20,
+  "rounds": 3,
+  "rate_per_second": 0,
+  "connections_by_instance": {
+    "f120a71f2238": 100
+  },
+  "messages_sent": 301,
+  "acks": 301,
+  "expected_deliveries": 1502,
+  "deliveries": 1502,
+  "history_verified": true,
+  "latency_ms": {
+    "median": 984.09,
+    "p95": 1178.03
+  },
+  "ack_latency_ms": {
+    "median": 663.87,
+    "p95": 1151.72
+  },
+  "login_seconds": 0.836,
+  "messaging_seconds": 1.32,
+  "total_seconds": 3.601,
+  "errors": [],
+  "passed": true
+}
