@@ -202,8 +202,10 @@ scripts/load_test.py      Gerador e verificador da carga
 scripts/scalability.sh    Ensaio com 1, 2 e 3 réplicas de chat no Compose
 scripts/failure_study.sh  Falhas de réplicas e do banco no Compose
 scripts/browser_test.py   Teste de navegador com Playwright
+scripts/report_figures.py Figuras do relatório (SVG) a partir de results/
 results/                  Evidências de execução sem senhas ou tokens
 docs/relatorio.md         Relatório-base com decisões e avaliação
+docs/img/                 Figuras do relatório
 compose.yaml              Implantação com réplicas
 compose.cpu-limit.yaml    Limite de CPU por réplica de chat para o ensaio
 nginx.conf                Balanceamento e proxy WebSocket

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4d4d4d"/></marker>
+<marker id="tail" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#4d4d4d"/></marker></defs>
+<rect width="960" height="400" fill="#ffffff"/>
+<rect x="250" y="16" width="694" height="368" rx="12" fill="#f7f7f5" stroke="#cfcfcf" stroke-dasharray="6 5"/>
+<text x="266" y="38" font-size="12" fill="#666666">Docker Compose (rede interna); somente o Nginx publica porta</text>
+<rect x="16" y="160" width="140" height="80" rx="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="86.0" y="196.0" font-size="14" font-weight="700" fill="#191919" text-anchor="middle">Navegadores</text>
+<text x="86.0" y="215.0" font-size="11.5" fill="#666666" text-anchor="middle">HTML, CSS e JavaScript</text>
+<rect x="274" y="150" width="150" height="100" rx="8" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="349.0" y="196.0" font-size="14" font-weight="700" fill="#191919" text-anchor="middle">Nginx</text>
+<text x="349.0" y="215.0" font-size="11.5" fill="#666666" text-anchor="middle">balanceamento e proxy</text>
+<rect x="500" y="62" width="170" height="56" rx="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="585.0" y="86.0" font-size="14" font-weight="700" fill="#191919" text-anchor="middle">Autenticação 1</text>
+<text x="585.0" y="105.0" font-size="11.5" fill="#666666" text-anchor="middle">aiohttp · porta 8001</text>
+<rect x="500" y="126" width="170" height="56" rx="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="585.0" y="150.0" font-size="14" font-weight="700" fill="#191919" text-anchor="middle">Autenticação 2</text>
+<text x="585.0" y="169.0" font-size="11.5" fill="#666666" text-anchor="middle">aiohttp · porta 8001</text>
+<rect x="500" y="232" width="170" height="56" rx="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="585.0" y="256.0" font-size="14" font-weight="700" fill="#191919" text-anchor="middle">Chat 1</text>
+<text x="585.0" y="275.0" font-size="11.5" fill="#666666" text-anchor="middle">aiohttp · WebSocket · 8002</text>
+<rect x="500" y="296" width="170" height="56" rx="8" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text x="585.0" y="320.0" font-size="14" font-weight="700" fill="#191919" text-anchor="middle">Chat N</text>
+<text x="585.0" y="339.0" font-size="11.5" fill="#666666" text-anchor="middle">aiohttp · WebSocket · 8002</text>
+<rect x="752" y="150" width="180" height="100" rx="8" fill="#fdf0e8" stroke="#f47230" stroke-width="1.5"/>
+<text x="842.0" y="196.0" font-size="14" font-weight="700" fill="#191919" text-anchor="middle">PostgreSQL</text>
+<text x="842.0" y="215.0" font-size="11.5" fill="#666666" text-anchor="middle">usuários, sessões, conversas,</text>
+<text x="842" y="231" font-size="11.5" fill="#666666" text-anchor="middle">mensagens e log de eventos</text>
+<line x1="158" y1="200" x2="272" y2="200" stroke="#4d4d4d" stroke-width="1.5" marker-end="url(#head)" marker-start="url(#tail)"/>
+<text x="215" y="176" font-size="11.5" fill="#666666" text-anchor="middle">HTTP e</text>
+<text x="215" y="191" font-size="11.5" fill="#666666" text-anchor="middle">WebSocket</text>
+<line x1="424" y1="180" x2="498" y2="122" stroke="#4d4d4d" stroke-width="1.5" marker-end="url(#head)"/>
+<text x="435.0" y="143.0" font-size="11.5" fill="#666666" text-anchor="middle">/api/auth</text>
+<line x1="424" y1="220" x2="498" y2="290" stroke="#4d4d4d" stroke-width="1.5" marker-end="url(#head)" marker-start="url(#tail)"/>
+<text x="421.0" y="277.0" font-size="11.5" fill="#666666" text-anchor="middle">/ws e /api/chat</text>
+<line x1="585" y1="230" x2="585" y2="184" stroke="#4d4d4d" stroke-width="1.5" marker-end="url(#head)" stroke-dasharray="5 4"/>
+<text x="661.0" y="211.0" font-size="11.5" fill="#666666" text-anchor="middle">valida a sessão (HTTP)</text>
+<line x1="670" y1="122" x2="750" y2="176" stroke="#4d4d4d" stroke-width="1.5" marker-end="url(#head)"/>
+<line x1="670" y1="290" x2="750" y2="228" stroke="#4d4d4d" stroke-width="1.5" marker-end="url(#head)" marker-start="url(#tail)"/>
+<text x="842" y="278" font-size="11.5" fill="#666666" text-anchor="middle">cada chat grava mensagem e evento</text>
+<text x="842" y="293" font-size="11.5" fill="#666666" text-anchor="middle">e lê o log a cada 80 ms</text>
+</svg>

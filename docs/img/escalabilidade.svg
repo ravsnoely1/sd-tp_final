@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" font-family="Helvetica, Arial, sans-serif">
+<rect width="960" height="410" fill="#ffffff"/>
+<text x="14" y="34" font-size="16" font-weight="700" fill="#191919">Vazão em rajada</text>
+<text x="14" y="54" font-size="12" fill="#666666">mensagens por segundo; mais alto é melhor</text>
+<line x1="62" y1="330.0" x2="440" y2="330.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="334.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="62" y1="296.0" x2="440" y2="296.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="300.0" font-size="11" fill="#666666" text-anchor="end">50</text>
+<line x1="62" y1="262.0" x2="440" y2="262.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="266.0" font-size="11" fill="#666666" text-anchor="end">100</text>
+<line x1="62" y1="228.0" x2="440" y2="228.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="232.0" font-size="11" fill="#666666" text-anchor="end">150</text>
+<line x1="62" y1="194.0" x2="440" y2="194.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="198.0" font-size="11" fill="#666666" text-anchor="end">200</text>
+<line x1="62" y1="160.0" x2="440" y2="160.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="164.0" font-size="11" fill="#666666" text-anchor="end">250</text>
+<line x1="62" y1="126.0" x2="440" y2="126.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="130.0" font-size="11" fill="#666666" text-anchor="end">300</text>
+<line x1="62" y1="92.0" x2="440" y2="92.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54" y="96.0" font-size="11" fill="#666666" text-anchor="end">350</text>
+<text x="112.0" y="350" font-size="12" fill="#191919" text-anchor="middle">1</text>
+<text x="251.0" y="350" font-size="12" fill="#191919" text-anchor="middle">2</text>
+<text x="390.0" y="350" font-size="12" fill="#191919" text-anchor="middle">3</text>
+<text x="251.0" y="370" font-size="12" fill="#666666" text-anchor="middle">Réplicas de chat</text>
+<line x1="112.0" y1="144.6" x2="112.0" y2="112.0" stroke="#257de0" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="251.0" y1="149.2" x2="251.0" y2="117.0" stroke="#257de0" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="390.0" y1="149.0" x2="390.0" y2="124.5" stroke="#257de0" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<polyline points="112.0,131.1 251.0,121.4 390.0,137.5" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="112.0" cy="131.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="112.0" y="117.1" font-size="12" fill="#191919" text-anchor="middle">292,5</text>
+<circle cx="251.0" cy="121.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="251.0" y="107.4" font-size="12" fill="#191919" text-anchor="middle">306,8</text>
+<circle cx="390.0" cy="137.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="390.0" y="123.5" font-size="12" fill="#191919" text-anchor="middle">283,2</text>
+<line x1="112.0" y1="277.4" x2="112.0" y2="263.8" stroke="#f47230" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="251.0" y1="243.4" x2="251.0" y2="226.8" stroke="#f47230" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="390.0" y1="226.0" x2="390.0" y2="192.3" stroke="#f47230" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<polyline points="112.0,273.0 251.0,233.0 390.0,203.4" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="112.0" cy="273.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="112.0" y="295.0" font-size="12" fill="#191919" text-anchor="middle">83,9</text>
+<circle cx="251.0" cy="233.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="251.0" y="255.0" font-size="12" fill="#191919" text-anchor="middle">142,7</text>
+<circle cx="390.0" cy="203.4" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="390.0" y="225.4" font-size="12" fill="#191919" text-anchor="middle">186,1</text>
+<text x="494" y="34" font-size="16" font-weight="700" fill="#191919">Latência de entrega em rajada (p95)</text>
+<text x="494" y="54" font-size="12" fill="#666666">milissegundos; mais baixo é melhor</text>
+<line x1="542" y1="330.0" x2="920" y2="330.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="534" y="334.0" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="542" y1="300.2" x2="920" y2="300.2" stroke="#e3e3e3" stroke-width="1"/>
+<text x="534" y="304.2" font-size="11" fill="#666666" text-anchor="end">500</text>
+<line x1="542" y1="270.5" x2="920" y2="270.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="534" y="274.5" font-size="11" fill="#666666" text-anchor="end">1.000</text>
+<line x1="542" y1="240.8" x2="920" y2="240.8" stroke="#e3e3e3" stroke-width="1"/>
+<text x="534" y="244.8" font-size="11" fill="#666666" text-anchor="end">1.500</text>
+<line x1="542" y1="211.0" x2="920" y2="211.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="534" y="215.0" font-size="11" fill="#666666" text-anchor="end">2.000</text>
+<line x1="542" y1="181.2" x2="920" y2="181.2" stroke="#e3e3e3" stroke-width="1"/>
+<text x="534" y="185.2" font-size="11" fill="#666666" text-anchor="end">2.500</text>
+<line x1="542" y1="151.5" x2="920" y2="151.5" stroke="#e3e3e3" stroke-width="1"/>
+<text x="534" y="155.5" font-size="11" fill="#666666" text-anchor="end">3.000</text>
+<line x1="542" y1="121.8" x2="920" y2="121.8" stroke="#e3e3e3" stroke-width="1"/>
+<text x="534" y="125.8" font-size="11" fill="#666666" text-anchor="end">3.500</text>
+<line x1="542" y1="92.0" x2="920" y2="92.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="534" y="96.0" font-size="11" fill="#666666" text-anchor="end">4.000</text>
+<text x="592.0" y="350" font-size="12" fill="#191919" text-anchor="middle">1</text>
+<text x="731.0" y="350" font-size="12" fill="#191919" text-anchor="middle">2</text>
+<text x="870.0" y="350" font-size="12" fill="#191919" text-anchor="middle">3</text>
+<text x="731.0" y="370" font-size="12" fill="#666666" text-anchor="middle">Réplicas de chat</text>
+<line x1="592.0" y1="282.3" x2="592.0" y2="272.4" stroke="#257de0" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="731.0" y1="276.4" x2="731.0" y2="270.1" stroke="#257de0" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="870.0" y1="275.1" x2="870.0" y2="265.6" stroke="#257de0" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<polyline points="592.0,275.1 731.0,275.9 870.0,273.5" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="592.0" cy="275.1" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="592.0" y="297.1" font-size="12" fill="#191919" text-anchor="middle">922,2</text>
+<circle cx="731.0" cy="275.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="731.0" y="297.9" font-size="12" fill="#191919" text-anchor="middle">909,8</text>
+<circle cx="870.0" cy="273.5" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="870.0" y="295.5" font-size="12" fill="#191919" text-anchor="middle">949,2</text>
+<line x1="592.0" y1="152.3" x2="592.0" y2="106.9" stroke="#f47230" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="731.0" y1="218.2" x2="731.0" y2="196.6" stroke="#f47230" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="870.0" y1="248.5" x2="870.0" y2="218.0" stroke="#f47230" stroke-width="6" stroke-opacity="0.25" stroke-linecap="round"/>
+<polyline points="592.0,124.9 731.0,213.0 870.0,239.3" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="592.0" cy="124.9" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="592.0" y="110.9" font-size="12" fill="#191919" text-anchor="middle">3.446,3</text>
+<circle cx="731.0" cy="213.0" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="731.0" y="199.0" font-size="12" fill="#191919" text-anchor="middle">1.965,6</text>
+<circle cx="870.0" cy="239.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="870.0" y="225.3" font-size="12" fill="#191919" text-anchor="middle">1.525,2</text>
+<line x1="76" y1="394" x2="98" y2="394" stroke="#257de0" stroke-width="2"/><circle cx="87" cy="394" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="106" y="398" font-size="12" fill="#191919">Sem limite de CPU</text>
+<line x1="266" y1="394" x2="288" y2="394" stroke="#f47230" stroke-width="2"/><circle cx="277" cy="394" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="296" y="398" font-size="12" fill="#191919">0,25 CPU por réplica</text>
+<text x="466" y="398" font-size="12" fill="#666666">Ponto: mediana de três execuções. Faixa: mínimo e máximo.</text>
+</svg>
